@@ -1,0 +1,9 @@
+venv/
+__pycache__/
+*.pyc
+.vscode/
+.env
+X.npy
+parking_1920_1080_loop.mp4
+clf-data/
+uploads/
