@@ -52,3 +52,48 @@ Tested locally on `parking_crop.mp4` (`http://127.0.0.1:5000`):
 ├── mask_1920_1080.png      # ROI parking mask for Full HD video
 ├── parking.ipynb           # Model training & experimentation notebook
 └── .gitignore              # Excludes venv, large datasets, and uploaded videos
+```
+
+---
+
+## 🚀 How to Run Locally
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/Bhagya242656/Vision-Based-Parking-Occupancy-Detection-And-Protection-Using-CNNs.git
+   cd Vision-Based-Parking-Occupancy-Detection-And-Protection-Using-CNNs
+   ```
+
+2. **Create and activate a virtual environment**
+   ```bash
+   python -m venv venv
+   # Windows:
+   venv\Scripts\activate
+   # macOS / Linux:
+   source venv/bin/activate
+   ```
+
+3. **Install dependencies**
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+4. **Start the Flask server**
+   ```bash
+   python app.py
+   ```
+
+5. **Open in your browser**  
+   Navigate to `[http://127.0.0.1:5000](http://127.0.0.1:5000)`, upload a parking lot video (such as `parking_crop.mp4`), and view the occupancy predictions.
+
+---
+
+## 📝 Note on Large Files
+To keep the repository lightweight and within GitHub's file size limits, virtual environments (`venv/`), raw training datasets (`clf-data/`), intermediate NumPy arrays (`X.npy`), and large video uploads (`uploads/`, `parking_1920_1080_loop.mp4`) are excluded via `.gitignore`.
+
+---
+
+## 👩‍💻 Author
+**Bhagya Sri Ellapu**  
+Final-Year B.Tech in Computer Science & Engineering  
+GitHub: [@Bhagya242656](https://github.com/Bhagya242656)
