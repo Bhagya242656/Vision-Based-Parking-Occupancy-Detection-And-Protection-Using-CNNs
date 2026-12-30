@@ -80,7 +80,7 @@ def get_parking_spots_bboxes(connected_components):
         slots.append([x1, y1, w, h])
     return slots
 
-def process_video(video_path):
+def process_video(video_path, my_slot=None):
     if model is None:
         return {"results": ["Model not available. Please check if the model file exists."], "summary": {}}
     
@@ -103,6 +103,8 @@ def process_video(video_path):
     results = []
     total_parked = 0
     total_empty = 0
+    slot_was_parked = False
+    alert = None
 
     while cap.isOpened():
         ret, frame = cap.read()
@@ -128,6 +130,13 @@ def process_video(video_path):
 
                     frame_parked = int(np.sum(probs >0.5))
                     frame_empty = len(probs) - frame_parked
+                    # Slot lock: alert when the car leaves the chosen slot
+                    if my_slot and my_slot <= len(probs):
+                        is_parked = probs[my_slot - 1] > 0.5
+                        if slot_was_parked and not is_parked and alert is None:
+                            alert = f"Alert: the car left slot {my_slot} at about {time_sec}s."
+                        slot_was_parked = slot_was_parked or bool(is_parked)
+
                     conf_list = [float(p if p > 0.5 else 1.0 - p) for p in probs]
                     avg_conf = round(sum(conf_list) / len(conf_list), 2)
                 else:
@@ -140,7 +149,7 @@ def process_video(video_path):
                 results.append({
                     "time": time_sec,
                     "status": f"Parked: {frame_parked}, Empty: {frame_empty}",
-                    "confidence": avg_conf
+                    "confidence": round(avg_conf * 100)
                 })
             else:
                 # Mask lekapothe whole frame prediction (fallback)
@@ -148,7 +157,7 @@ def process_video(video_path):
                 results.append({
                     "time": time_sec,
                     "status": status,
-                    "confidence": conf
+                    "confidence": round(conf * 100)
                 })
                 if status == "parked":
                     total_parked += 1
@@ -172,7 +181,14 @@ def process_video(video_path):
             "parked_percentage": round(parked_percentage, 2),
             "empty_percentage": round(empty_percentage, 2)
         }
-        return {"results": results, "summary": summary}
+        if my_slot:
+            if my_slot > total_slots:
+                alert = f"Slot {my_slot} does not exist. Choose 1 to {total_slots}."
+            elif not slot_was_parked:
+                alert = f"No car was detected in slot {my_slot}."
+            elif alert is None:
+                alert = f"Slot {my_slot} is safe: no departure detected."
+        return {"results": results, "summary": summary, "alert": alert}
     else:
         return {"results": ["No frames were processed."], "summary": {}}
     # =========================
@@ -209,7 +225,10 @@ def prediction():
             file.save(filepath)
             
             # Process video
-            results = process_video(filepath)
+            my_slot = request.form.get("my_slot", type=int)
+            if my_slot is not None and my_slot < 1:
+                my_slot = None
+            results = process_video(filepath, my_slot)
             
             # Clean up uploaded file
             os.remove(filepath)

@@ -5,7 +5,7 @@
 ![TensorFlow](https://img.shields.io/badge/TensorFlow-Keras-FF6F00?logo=tensorflow&logoColor=white)
 ![OpenCV](https://img.shields.io/badge/OpenCV-Computer%20Vision-5C3EE8?logo=opencv&logoColor=white)
 
-A deep learning and computer vision web application that automatically detects **occupied** and **available** parking spaces from uploaded video feeds in real time. Built with **Flask**, **OpenCV**, and a custom-trained **CNN model (`cnn_model.h5`)**.
+A deep learning and computer vision web application that automatically detects **occupied** and **available** parking spaces from uploaded video feeds. Built with **Flask**, **OpenCV**, and a custom-trained **CNN model (`cnn_model.h5`)**.
 
 ---
 
@@ -14,7 +14,8 @@ A deep learning and computer vision web application that automatically detects *
 - **Automated Parking Slot Classification:** Uses a Convolutional Neural Network (`cnn_model.h5`) combined with OpenCV mask-based ROI extraction to classify individual parking spots as occupied or available.
 - **Optimized Batch Inference:** Implements batched spot prediction (`model.predict` on `batch_input`) to significantly improve video frame processing speed.
 - **Interactive Web Interface:** Clean Flask frontend (`prediction.html`) allowing users to upload parking lot videos and view occupancy analytics directly in the browser.
-- **Real-Time Metrics:** Tracks total analyzed frames, parked count, available slots, and overall occupancy percentage.
+- **Occupancy Metrics:** Samples the video every 2 seconds and reports total slots, average occupied and available slots, and occupancy percentage.
+- **Slot Lock Alert (basic protection):** Enter your slot number before analysing; the app reports if the car in that slot leaves. It does not identify vehicles or confirm theft.
 
 ---
 
@@ -24,9 +25,9 @@ Tested locally on `parking_crop.mp4` (`http://127.0.0.1:5000`):
 
 | Metric | Value |
 | :--- | :--- |
-| **Total Frames Analyzed** | 210 |
-| **Occupied (Parked)** | 174 |
-| **Available (Empty)** | 36 |
+| **Total Parking Slots** | 14 |
+| **Avg. Occupied Slots** | 12 |
+| **Avg. Available Slots** | 2 |
 | **Occupancy Rate** | **82.86%** |
 
 ---
@@ -84,7 +85,7 @@ Tested locally on `parking_crop.mp4` (`http://127.0.0.1:5000`):
    ```
 
 5. **Open in your browser**  
-   Navigate to `[http://127.0.0.1:5000](http://127.0.0.1:5000)`, upload a parking lot video (such as `parking_crop.mp4`), and view the occupancy predictions.
+   Navigate to http://127.0.0.1:5000, upload a parking lot video (such as `parking_crop.mp4`), and view the occupancy predictions.
 
 ---
 

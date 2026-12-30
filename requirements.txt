@@ -1,5 +1,5 @@
 Flask
 opencv-python
-numpy
+numpy<2.4
 tensorflow
-werkzeugcd
+werkzeug
