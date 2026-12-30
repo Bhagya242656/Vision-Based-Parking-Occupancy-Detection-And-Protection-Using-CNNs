@@ -12,7 +12,7 @@ A deep learning and computer vision web application that automatically detects *
 ## ✨ Key Features
 ## 📸 Screenshot
 
-![ParkDetect result](result.png)
+![ParkDetect result](result.png.png)
 - **Automated Parking Slot Classification:** Uses a Convolutional Neural Network (`cnn_model.h5`) combined with OpenCV mask-based ROI extraction to classify individual parking spots as occupied or available.
 - **Optimized Batch Inference:** Implements batched spot prediction (`model.predict` on `batch_input`) to significantly improve video frame processing speed.
 - **Interactive Web Interface:** Clean Flask frontend (`prediction.html`) allowing users to upload parking lot videos and view occupancy analytics directly in the browser.
